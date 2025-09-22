@@ -1,0 +1,1 @@
+var json_UMKM_Klanting_ZS_14 = {"type":"FeatureCollection","name":"UMKM_Klanting_ZS_14","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"Name":"Klanting ZS","Foto":"../WEBGIS/DATA/Klanting ZS.png","Link":"https://wa.me/6285128033104"},"geometry":{"type":"Point","coordinates":[102.4551,-3.381791]}}]}

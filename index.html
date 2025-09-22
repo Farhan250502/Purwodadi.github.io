@@ -1,0 +1,3627 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet.photon.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/multi-style-layer.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet.photon.js"></script>
+        <script src="data/Administrasi_Desa_Kabupaten_Rejang_Lebong_1.js"></script>
+        <script src="data/SDGsDesaPurwodadi_2.js"></script>
+        <script src="data/AdministrasiDesaPurwodadi_3.js"></script>
+        <script src="data/RTRWRejangLebong_4.js"></script>
+        <script src="data/AreaLP2BDesaPurwodadi_5.js"></script>
+        <script src="data/PersilDesaPurwodadi_6.js"></script>
+        <script src="data/KawasanTerbangunDesaPurwodadi_7.js"></script>
+        <script src="data/BatasDesaPurwodadi_8.js"></script>
+        <script src="data/Jalan_9.js"></script>
+        <script src="data/Sungai_10.js"></script>
+        <script src="data/UMKM_Kopi_Bubuk_Suromanggi_11.js"></script>
+        <script src="data/Taman_Wisata_Suromanggi_12.js"></script>
+        <script src="data/Agrowisata_Kebun_Jeruk_13.js"></script>
+        <script src="data/UMKM_Klanting_ZS_14.js"></script>
+        <script>
+        var map = L.map('map', {
+            zoomControl:false, maxZoom:28, minZoom:1
+        }).fitBounds([[-3.386499386843546,102.45143199500029],[-3.3736639706996656,102.46700580499983]]);
+        var hash = new L.Hash(map);
+        map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        // remove popup's row if "visible-with-data"
+        function removeEmptyRowsFromPopupContent(content, feature) {
+         var tempDiv = document.createElement('div');
+         tempDiv.innerHTML = content;
+         var rows = tempDiv.querySelectorAll('tr');
+         for (var i = 0; i < rows.length; i++) {
+             var td = rows[i].querySelector('td.visible-with-data');
+             var key = td ? td.id : '';
+             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
+                 rows[i].parentNode.removeChild(rows[i]);
+             }
+         }
+         return tempDiv.innerHTML;
+        }
+        // add class to format popup if it contains media
+		function addClassToPopupIfMedia(content, popup) {
+			var tempDiv = document.createElement('div');
+			tempDiv.innerHTML = content;
+			if (tempDiv.querySelector('td img')) {
+				popup._contentNode.classList.add('media');
+					// Delay to force the redraw
+					setTimeout(function() {
+						popup.update();
+					}, 10);
+			} else {
+				popup._contentNode.classList.remove('media');
+			}
+		}
+        var zoomControl = L.control.zoom({
+            position: 'topleft'
+        }).addTo(map);
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+        }
+        map.createPane('pane_GoogleSatellite_0');
+        map.getPane('pane_GoogleSatellite_0').style.zIndex = 400;
+        var layer_GoogleSatellite_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+            pane: 'pane_GoogleSatellite_0',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
+        });
+        layer_GoogleSatellite_0;
+        map.addLayer(layer_GoogleSatellite_0);
+        function pop_Administrasi_Desa_Kabupaten_Rejang_Lebong_1(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">WADMKC</th>\
+                        <td>' + (feature.properties['WADMKC'] !== null ? autolinker.link(String(feature.properties['WADMKC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="WADMKK" colspan="2"><strong>WADMKK</strong><br />' + (feature.properties['WADMKK'] !== null ? autolinker.link(String(feature.properties['WADMKK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? autolinker.link(String(feature.properties['Shape_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Area'] !== null ? autolinker.link(String(feature.properties['Shape_Area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Administrasi_Desa_Kabupaten_Rejang_Lebong_1_0(feature) {
+            switch(String(feature.properties['NAMOBJ'])) {
+                case 'Adirejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(200,182,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Apo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(229,54,185,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Bang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(176,205,46,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Bening':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(203,88,188,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Dingin':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(231,72,75,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Duku':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(149,206,119,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Kati':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(97,150,234,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Lanang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(127,58,206,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Meles Atas':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(233,107,197,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Meles Bawah':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(130,107,225,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Merah':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(222,101,235,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Mundu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(182,221,105,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Nau':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(209,231,130,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Pikat':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(194,109,227,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Putih Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(161,120,227,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Putih Kali Bandung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(227,211,109,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Putih Lama':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(203,31,106,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Rambai':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(229,67,13,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Air Rusa':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(145,50,223,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Apur':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(132,233,198,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Babakan Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(216,115,214,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Balai Buntar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(135,150,235,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bandung Marga':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(200,84,27,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bangun Jaya':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(209,135,103,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Banyu Mas':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,111,221,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Baru Manis':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(90,125,219,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Batu Dewa':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(171,216,99,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Batu Galing':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(211,128,196,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Batu Panco':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(99,225,185,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bedeng SS.':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(53,57,200,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Belitar Muka':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(30,229,113,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Belitar Seberang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(32,165,206,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Belumai I':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(208,37,145,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Belumai II':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(214,233,48,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bengko':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(164,67,229,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Beringin Tiga':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(67,215,185,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bukit Batu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,101,222,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Cahaya Negeri':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(126,224,158,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Cawang Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(204,121,120,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Cawang Lama':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(212,62,52,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Dataran Tapus':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(132,51,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Derati':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(129,122,207,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Duku Ilir':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(164,206,104,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Duku Ulu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(232,189,132,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Durian Mas':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(23,173,237,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Dusun Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(228,184,102,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Dusun Curup':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(114,232,240,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Dusun Sawah':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(219,189,125,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Dwi Tunggal':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(179,107,221,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Guru Agung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(44,206,192,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'IV Suko Menanti':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(77,174,227,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Jabi':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(224,65,40,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Jalan Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(17,209,187,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kali Padang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(222,91,178,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(232,153,96,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Delima':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(205,215,68,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Jawa':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(54,179,201,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Jeruk':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(219,125,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Melayu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(209,204,119,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kampung Sajad':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(219,29,89,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Karang Anyar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(59,230,24,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Karang Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(51,85,218,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Karang Jaya':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(201,124,116,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Karang Pinang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(231,22,130,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kasie Kasubun':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(236,125,166,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kayu Manis':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(15,216,29,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kepala Curup':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(216,206,96,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kepala Siring':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(123,194,203,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kesambe Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(73,209,157,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kesambe Lama':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(95,206,98,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kota Padang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(122,201,43,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kota Padang Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(28,228,221,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Kota Pagu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(16,210,165,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lawang Agung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(155,52,207,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'LB Belimbing II':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(129,212,125,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'LB. Belimbing I':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(108,223,223,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'LB. Bingin Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,164,87,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lubuk Alai':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(77,154,221,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lubuk Kembang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(224,62,140,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lubuk Mumpo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(55,32,229,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lubuk Ubar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(183,237,137,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'LubukTunjung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,219,66,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Merantau':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(226,231,84,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Mojorejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(202,93,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Muara Telita':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(204,53,171,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pagar Gunung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(15,215,75,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pahlawan':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(237,145,239,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pal Seratus':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(232,92,104,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pal VII':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(174,231,130,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pal VIII':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(98,156,236,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pasar Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(77,213,77,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pasar PU Tanding':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(202,237,104,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pasar Tengah':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(96,96,215,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pelabuhan Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(17,77,218,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pelalo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(234,73,100,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pengambang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(43,138,206,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Perbo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(208,126,49,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Periang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(219,99,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pungguk Lalang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(51,219,140,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Purwodadi':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(218,190,97,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Rimbo Recap':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(25,232,63,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sambirejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(49,203,72,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sari Pulau':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(231,185,68,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Seguring':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(225,51,60,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Selamat Sudiarjo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,201,207,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sentral Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(202,67,94,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Siderejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(67,230,148,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Simpang Beliti':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(225,203,115,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Simpang Nangka':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(130,90,205,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sinar Gunung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(230,177,116,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sindang Jati':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(133,236,145,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sindang Jaya':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(73,207,149,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suban Ayam':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(152,125,210,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suka Datang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(80,59,201,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suka Karya':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,237,93,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suka Marga':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(212,128,110,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suka Merindu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(235,55,163,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Suka Rami':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(83,101,237,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sukaraja':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(36,240,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sumber Bening':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(229,13,215,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sumber Urip':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(235,74,138,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Sumberejo Transad':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(124,39,210,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taba Anyar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(57,118,232,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taba Padang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(42,219,172,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taba Tinggi':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(119,214,56,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tabarenah':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(208,114,127,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taktoi':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(108,217,57,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Belitar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(39,132,226,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Benih':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(194,237,92,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Lahat':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(62,201,50,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Rimbo Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(16,34,235,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Rimbo Lama':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(141,118,215,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Talang Ulu':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(235,33,144,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Agung':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(98,234,130,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Aur':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(72,66,229,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Beringin':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(128,176,230,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Dalam':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(60,168,235,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Gelang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(121,236,173,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Herang':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(212,114,202,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Sanai I':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(122,200,99,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tanjung Sanai II':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,215,187,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tasik Malaya':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,145,87,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tebat Pulau':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(20,235,103,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tebat Tenong Dalam':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(164,230,84,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tebat Tenong Luar':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(106,66,215,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Teladan':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(132,198,222,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tempel Rejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(109,135,222,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Timbul Rejo':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(230,105,33,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Tunas Harapan':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(127,224,89,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Turan Baru':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(14,197,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Ujan Panas':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,15,65,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Ulak Tanding':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(204,36,84,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Warung Pojok':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(233,146,122,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Watas Marga':
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(85,229,48,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(122,207,110,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1');
+        map.getPane('pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1').style.zIndex = 401;
+        map.getPane('pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1').style['mix-blend-mode'] = 'normal';
+        var layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1 = new L.geoJson(json_Administrasi_Desa_Kabupaten_Rejang_Lebong_1, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+            layerName: 'layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+            pane: 'pane_Administrasi_Desa_Kabupaten_Rejang_Lebong_1',
+            onEachFeature: pop_Administrasi_Desa_Kabupaten_Rejang_Lebong_1,
+            style: style_Administrasi_Desa_Kabupaten_Rejang_Lebong_1_0,
+        });
+        bounds_group.addLayer(layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1);
+        map.addLayer(layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1);
+        function pop_SDGsDesaPurwodadi_2(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Desa'] !== null ? autolinker.link(String(feature.properties['Desa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Luas (Ha)</th>\
+                        <td>' + (feature.properties['Luas_Ha'] !== null ? autolinker.link(String(feature.properties['Luas_Ha']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Penduduk (Jiwa)</th>\
+                        <td>' + (feature.properties['Penduduk__'] !== null ? autolinker.link(String(feature.properties['Penduduk__']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">IDM</th>\
+                        <td>' + (feature.properties['IDM'] !== null ? autolinker.link(String(feature.properties['IDM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Status</th>\
+                        <td>' + (feature.properties['Status'] !== null ? autolinker.link(String(feature.properties['Status']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Skor SDGs</th>\
+                        <td>' + (feature.properties['Skor_SDGs'] !== null ? autolinker.link(String(feature.properties['Skor_SDGs']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">MCK Sendiri</th>\
+                        <td>' + (feature.properties['MCK_Sendir'] !== null ? autolinker.link(String(feature.properties['MCK_Sendir']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">MCK Kelompok</th>\
+                        <td>' + (feature.properties['MCK_Kelomp'] !== null ? autolinker.link(String(feature.properties['MCK_Kelomp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">MCK Umum</th>\
+                        <td>' + (feature.properties['MCK_Umum'] !== null ? autolinker.link(String(feature.properties['MCK_Umum']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Air Ledeng</th>\
+                        <td>' + (feature.properties['Air_Ledeng'] !== null ? autolinker.link(String(feature.properties['Air_Ledeng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Perpipaan</th>\
+                        <td>' + (feature.properties['Perpipaan'] !== null ? autolinker.link(String(feature.properties['Perpipaan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mata Air</th>\
+                        <td>' + (feature.properties['Mata_Air'] !== null ? autolinker.link(String(feature.properties['Mata_Air']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Rumah Sendiri</th>\
+                        <td>' + (feature.properties['Rumah_Send'] !== null ? autolinker.link(String(feature.properties['Rumah_Send']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Rumah Sewa</th>\
+                        <td>' + (feature.properties['Rumah_Sewa'] !== null ? autolinker.link(String(feature.properties['Rumah_Sewa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Rumah Bebas Sewa</th>\
+                        <td>' + (feature.properties['Rumah_Beba'] !== null ? autolinker.link(String(feature.properties['Rumah_Beba']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Rumah Dipinjami</th>\
+                        <td>' + (feature.properties['Rumah_Pinj'] !== null ? autolinker.link(String(feature.properties['Rumah_Pinj']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Piramida</th>\
+                        <td>' + (feature.properties['Piramida'] !== null ? '<img src="images/' + String(feature.properties['Piramida']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Nilai SDGs</th>\
+                        <td>' + (feature.properties['Nilai SDGs'] !== null ? '<img src="images/' + String(feature.properties['Nilai SDGs']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_SDGsDesaPurwodadi_2_0() {
+            return {
+                pane: 'pane_SDGsDesaPurwodadi_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,60,57,1.0)',
+                interactive: false,
+            }
+        }
+        map.createPane('pane_SDGsDesaPurwodadi_2');
+        map.getPane('pane_SDGsDesaPurwodadi_2').style.zIndex = 402;
+        map.getPane('pane_SDGsDesaPurwodadi_2').style['mix-blend-mode'] = 'normal';
+        var layer_SDGsDesaPurwodadi_2 = new L.geoJson(json_SDGsDesaPurwodadi_2, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_SDGsDesaPurwodadi_2',
+            layerName: 'layer_SDGsDesaPurwodadi_2',
+            pane: 'pane_SDGsDesaPurwodadi_2',
+            onEachFeature: pop_SDGsDesaPurwodadi_2,
+            style: style_SDGsDesaPurwodadi_2_0,
+        });
+        bounds_group.addLayer(layer_SDGsDesaPurwodadi_2);
+        function pop_AdministrasiDesaPurwodadi_3(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Desa'] !== null ? autolinker.link(String(feature.properties['Desa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kecamatan'] !== null ? autolinker.link(String(feature.properties['Kecamatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kabupaten'] !== null ? autolinker.link(String(feature.properties['Kabupaten']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Luas (Ha)</th>\
+                        <td>' + (feature.properties['Luas (Ha)'] !== null ? autolinker.link(String(feature.properties['Luas (Ha)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Penduduk (</th>\
+                        <td>' + (feature.properties['Penduduk ('] !== null ? autolinker.link(String(feature.properties['Penduduk (']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Jumlah KK</th>\
+                        <td>' + (feature.properties['Jumlah KK'] !== null ? autolinker.link(String(feature.properties['Jumlah KK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kepadatan (Jiwa/Ha)</th>\
+                        <td>' + (feature.properties['Kepadatan'] !== null ? autolinker.link(String(feature.properties['Kepadatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row"> Kopi (Ton</th>\
+                        <td>' + (feature.properties[' Kopi (Ton'] !== null ? autolinker.link(String(feature.properties[' Kopi (Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Padi (Ton)</th>\
+                        <td>' + (feature.properties['Padi (Ton)'] !== null ? autolinker.link(String(feature.properties['Padi (Ton)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Ubi (Ton)</th>\
+                        <td>' + (feature.properties['Ubi (Ton)'] !== null ? autolinker.link(String(feature.properties['Ubi (Ton)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Sawi (Ton)</th>\
+                        <td>' + (feature.properties['Sawi (Ton)'] !== null ? autolinker.link(String(feature.properties['Sawi (Ton)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Tomat (Ton)</th>\
+                        <td>' + (feature.properties['Tomat (Ton'] !== null ? autolinker.link(String(feature.properties['Tomat (Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Cabai (Ton)</th>\
+                        <td>' + (feature.properties['Cabai (Ton'] !== null ? autolinker.link(String(feature.properties['Cabai (Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kubis (Ton)</th>\
+                        <td>' + (feature.properties['Kubis (Ton'] !== null ? autolinker.link(String(feature.properties['Kubis (Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Jahe (Ton)</th>\
+                        <td>' + (feature.properties['Jahe (Ton)'] !== null ? autolinker.link(String(feature.properties['Jahe (Ton)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Jagung (Ton)</th>\
+                        <td>' + (feature.properties['Jagung (To'] !== null ? autolinker.link(String(feature.properties['Jagung (To']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_AdministrasiDesaPurwodadi_3_0() {
+            return {
+                pane: 'pane_AdministrasiDesaPurwodadi_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(225,89,137,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_AdministrasiDesaPurwodadi_3');
+        map.getPane('pane_AdministrasiDesaPurwodadi_3').style.zIndex = 403;
+        map.getPane('pane_AdministrasiDesaPurwodadi_3').style['mix-blend-mode'] = 'normal';
+        var layer_AdministrasiDesaPurwodadi_3 = new L.geoJson(json_AdministrasiDesaPurwodadi_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_AdministrasiDesaPurwodadi_3',
+            layerName: 'layer_AdministrasiDesaPurwodadi_3',
+            pane: 'pane_AdministrasiDesaPurwodadi_3',
+            onEachFeature: pop_AdministrasiDesaPurwodadi_3,
+            style: style_AdministrasiDesaPurwodadi_3_0,
+        });
+        bounds_group.addLayer(layer_AdministrasiDesaPurwodadi_3);
+        map.addLayer(layer_AdministrasiDesaPurwodadi_3);
+        function pop_RTRWRejangLebong_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['RENC_LU'] !== null ? autolinker.link(String(feature.properties['RENC_LU']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LUAS'] !== null ? autolinker.link(String(feature.properties['LUAS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_RTRWRejangLebong_4_0(feature) {
+            switch(String(feature.properties['RENC_LU'])) {
+                case 'Danau/Situ/Kawah':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(14,65,219,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Hutan Lindung':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(152,200,116,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Hutan Lindung (berdasarkan Lereng >40%)':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(221,78,164,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Industri':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(209,102,107,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Perkebunan':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(203,208,56,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Permukiman':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(59,237,80,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pertanian Lahan Basah':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(52,240,177,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pertanian Lahan Kering':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(66,204,238,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taman Nasional Kerinci Sebelat (TNKS)':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(131,100,203,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Taman Wisata Alam':
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(205,127,221,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_RTRWRejangLebong_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(233,180,130,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_RTRWRejangLebong_4');
+        map.getPane('pane_RTRWRejangLebong_4').style.zIndex = 404;
+        map.getPane('pane_RTRWRejangLebong_4').style['mix-blend-mode'] = 'normal';
+        var layer_RTRWRejangLebong_4 = new L.geoJson(json_RTRWRejangLebong_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_RTRWRejangLebong_4',
+            layerName: 'layer_RTRWRejangLebong_4',
+            pane: 'pane_RTRWRejangLebong_4',
+            onEachFeature: pop_RTRWRejangLebong_4,
+            style: style_RTRWRejangLebong_4_0,
+        });
+        bounds_group.addLayer(layer_RTRWRejangLebong_4);
+        function pop_AreaLP2BDesaPurwodadi_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WADMKC'] !== null ? autolinker.link(String(feature.properties['WADMKC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Desa'] !== null ? autolinker.link(String(feature.properties['Desa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Luas (Ha)</th>\
+                        <td>' + (feature.properties['Luas'] !== null ? autolinker.link(String(feature.properties['Luas']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Produktivitas (Ton/Ha)</th>\
+                        <td>' + (feature.properties['Produktivi'] !== null ? autolinker.link(String(feature.properties['Produktivi']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Hasil 2025 (Ton)</th>\
+                        <td>' + (feature.properties['2025__Ton_'] !== null ? autolinker.link(String(feature.properties['2025__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Hasil 2024 (Ton)</th>\
+                        <td>' + (feature.properties['2024_Ton'] !== null ? autolinker.link(String(feature.properties['2024_Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Hasil 2023 (Ton)</th>\
+                        <td>' + (feature.properties['2023_Ton'] !== null ? autolinker.link(String(feature.properties['2023_Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Hasil 2022 (Ton)</th>\
+                        <td>' + (feature.properties['2022_Ton'] !== null ? autolinker.link(String(feature.properties['2022_Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Pendapatan</th>\
+                        <td>' + (feature.properties['Pendapatan'] !== null ? autolinker.link(String(feature.properties['Pendapatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_AreaLP2BDesaPurwodadi_5_0() {
+            return {
+                pane: 'pane_AreaLP2BDesaPurwodadi_5',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(190,207,80,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_AreaLP2BDesaPurwodadi_5');
+        map.getPane('pane_AreaLP2BDesaPurwodadi_5').style.zIndex = 405;
+        map.getPane('pane_AreaLP2BDesaPurwodadi_5').style['mix-blend-mode'] = 'normal';
+        var layer_AreaLP2BDesaPurwodadi_5 = new L.geoJson(json_AreaLP2BDesaPurwodadi_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_AreaLP2BDesaPurwodadi_5',
+            layerName: 'layer_AreaLP2BDesaPurwodadi_5',
+            pane: 'pane_AreaLP2BDesaPurwodadi_5',
+            onEachFeature: pop_AreaLP2BDesaPurwodadi_5,
+            style: style_AreaLP2BDesaPurwodadi_5_0,
+        });
+        bounds_group.addLayer(layer_AreaLP2BDesaPurwodadi_5);
+        map.addLayer(layer_AreaLP2BDesaPurwodadi_5);
+        function pop_PersilDesaPurwodadi_6(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NIB</th>\
+                        <td>' + (feature.properties['NIB'] !== null ? autolinker.link(String(feature.properties['NIB']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">LUASTERTUL</th>\
+                        <td>' + (feature.properties['LUASTERTUL'] !== null ? autolinker.link(String(feature.properties['LUASTERTUL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LUASPETA'] !== null ? autolinker.link(String(feature.properties['LUASPETA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">PENGGUNAAN</th>\
+                        <td>' + (feature.properties['PENGGUNAAN'] !== null ? autolinker.link(String(feature.properties['PENGGUNAAN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? autolinker.link(String(feature.properties['Shape_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Area'] !== null ? autolinker.link(String(feature.properties['Shape_Area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_PersilDesaPurwodadi_6_0() {
+            return {
+                pane: 'pane_PersilDesaPurwodadi_6',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(164,113,88,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_PersilDesaPurwodadi_6');
+        map.getPane('pane_PersilDesaPurwodadi_6').style.zIndex = 406;
+        map.getPane('pane_PersilDesaPurwodadi_6').style['mix-blend-mode'] = 'normal';
+        var layer_PersilDesaPurwodadi_6 = new L.geoJson(json_PersilDesaPurwodadi_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_PersilDesaPurwodadi_6',
+            layerName: 'layer_PersilDesaPurwodadi_6',
+            pane: 'pane_PersilDesaPurwodadi_6',
+            onEachFeature: pop_PersilDesaPurwodadi_6,
+            style: style_PersilDesaPurwodadi_6_0,
+        });
+        bounds_group.addLayer(layer_PersilDesaPurwodadi_6);
+        function pop_KawasanTerbangunDesaPurwodadi_7(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Luasan__Ha'] !== null ? autolinker.link(String(feature.properties['Luasan__Ha']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_KawasanTerbangunDesaPurwodadi_7_0() {
+            return {
+                pane: 'pane_KawasanTerbangunDesaPurwodadi_7',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,177,0,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_KawasanTerbangunDesaPurwodadi_7');
+        map.getPane('pane_KawasanTerbangunDesaPurwodadi_7').style.zIndex = 407;
+        map.getPane('pane_KawasanTerbangunDesaPurwodadi_7').style['mix-blend-mode'] = 'normal';
+        var layer_KawasanTerbangunDesaPurwodadi_7 = new L.geoJson(json_KawasanTerbangunDesaPurwodadi_7, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_KawasanTerbangunDesaPurwodadi_7',
+            layerName: 'layer_KawasanTerbangunDesaPurwodadi_7',
+            pane: 'pane_KawasanTerbangunDesaPurwodadi_7',
+            onEachFeature: pop_KawasanTerbangunDesaPurwodadi_7,
+            style: style_KawasanTerbangunDesaPurwodadi_7_0,
+        });
+        bounds_group.addLayer(layer_KawasanTerbangunDesaPurwodadi_7);
+        function pop_BatasDesaPurwodadi_8(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Desa'] !== null ? autolinker.link(String(feature.properties['Desa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Luas_Ha'] !== null ? autolinker.link(String(feature.properties['Luas_Ha']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kecamatan'] !== null ? autolinker.link(String(feature.properties['Kecamatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kabupaten'] !== null ? autolinker.link(String(feature.properties['Kabupaten']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kopi__Ton_'] !== null ? autolinker.link(String(feature.properties['Kopi__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Padi__Ton_'] !== null ? autolinker.link(String(feature.properties['Padi__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Ubi__Ton_'] !== null ? autolinker.link(String(feature.properties['Ubi__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Jagung__To'] !== null ? autolinker.link(String(feature.properties['Jagung__To']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Sawi__Ton_'] !== null ? autolinker.link(String(feature.properties['Sawi__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Jahe__Ton_'] !== null ? autolinker.link(String(feature.properties['Jahe__Ton_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Tomat__Ton'] !== null ? autolinker.link(String(feature.properties['Tomat__Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Cabai__Ton'] !== null ? autolinker.link(String(feature.properties['Cabai__Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kubis__Ton'] !== null ? autolinker.link(String(feature.properties['Kubis__Ton']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Penduduk__'] !== null ? autolinker.link(String(feature.properties['Penduduk__']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Jumlah_KK'] !== null ? autolinker.link(String(feature.properties['Jumlah_KK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kepadatan'] !== null ? autolinker.link(String(feature.properties['Kepadatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ORIG_FID'] !== null ? autolinker.link(String(feature.properties['ORIG_FID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_BatasDesaPurwodadi_8_0() {
+            return {
+                pane: 'pane_BatasDesaPurwodadi_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 3.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_BatasDesaPurwodadi_8');
+        map.getPane('pane_BatasDesaPurwodadi_8').style.zIndex = 408;
+        map.getPane('pane_BatasDesaPurwodadi_8').style['mix-blend-mode'] = 'normal';
+        var layer_BatasDesaPurwodadi_8 = new L.geoJson(json_BatasDesaPurwodadi_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_BatasDesaPurwodadi_8',
+            layerName: 'layer_BatasDesaPurwodadi_8',
+            pane: 'pane_BatasDesaPurwodadi_8',
+            onEachFeature: pop_BatasDesaPurwodadi_8,
+            style: style_BatasDesaPurwodadi_8_0,
+        });
+        bounds_group.addLayer(layer_BatasDesaPurwodadi_8);
+        function pop_Jalan_9(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMRJL'] !== null ? autolinker.link(String(feature.properties['NAMRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KONRJL'] !== null ? autolinker.link(String(feature.properties['KONRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MATRJL'] !== null ? autolinker.link(String(feature.properties['MATRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FGSRJL'] !== null ? autolinker.link(String(feature.properties['FGSRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['UTKRJL'] !== null ? autolinker.link(String(feature.properties['UTKRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TOLRJL'] !== null ? autolinker.link(String(feature.properties['TOLRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WLYRJL'] !== null ? autolinker.link(String(feature.properties['WLYRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AUTRJL'] !== null ? autolinker.link(String(feature.properties['AUTRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLSRJL'] !== null ? autolinker.link(String(feature.properties['KLSRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SPCRJL'] !== null ? autolinker.link(String(feature.properties['SPCRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JPARJL'] !== null ? autolinker.link(String(feature.properties['JPARJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ARHRJL'] !== null ? autolinker.link(String(feature.properties['ARHRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['STARJL'] !== null ? autolinker.link(String(feature.properties['STARJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLLRJL'] !== null ? autolinker.link(String(feature.properties['KLLRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDRJL'] !== null ? autolinker.link(String(feature.properties['MEDRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LOCRJL'] !== null ? autolinker.link(String(feature.properties['LOCRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JARRJL'] !== null ? autolinker.link(String(feature.properties['JARRJL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? autolinker.link(String(feature.properties['FCODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? autolinker.link(String(feature.properties['SRS_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LCODE'] !== null ? autolinker.link(String(feature.properties['LCODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? autolinker.link(String(feature.properties['METADATA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? autolinker.link(String(feature.properties['SHAPE_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Jalan_9_0() {
+            return {
+                pane: 'pane_Jalan_9',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 8.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        function style_Jalan_9_1() {
+            return {
+                pane: 'pane_Jalan_9',
+                opacity: 1,
+                color: 'rgba(255,96,17,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 6.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Jalan_9');
+        map.getPane('pane_Jalan_9').style.zIndex = 409;
+        map.getPane('pane_Jalan_9').style['mix-blend-mode'] = 'normal';
+        var layer_Jalan_9 = new L.geoJson.multiStyle(json_Jalan_9, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Jalan_9',
+            layerName: 'layer_Jalan_9',
+            pane: 'pane_Jalan_9',
+            onEachFeature: pop_Jalan_9,
+            styles: [style_Jalan_9_0,style_Jalan_9_1,]
+        });
+        bounds_group.addLayer(layer_Jalan_9);
+        map.addLayer(layer_Jalan_9);
+        function pop_Sungai_10(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TIPSNG'] !== null ? autolinker.link(String(feature.properties['TIPSNG']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLSSNG'] !== null ? autolinker.link(String(feature.properties['KLSSNG']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? autolinker.link(String(feature.properties['FCODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? autolinker.link(String(feature.properties['SRS_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LCODE'] !== null ? autolinker.link(String(feature.properties['LCODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? autolinker.link(String(feature.properties['METADATA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMWS'] !== null ? autolinker.link(String(feature.properties['NAMWS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMDAS'] !== null ? autolinker.link(String(feature.properties['NAMDAS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['STATUS'] !== null ? autolinker.link(String(feature.properties['STATUS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WMAX'] !== null ? autolinker.link(String(feature.properties['WMAX']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['DBTMAX'] !== null ? autolinker.link(String(feature.properties['DBTMAX']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SLPRT'] !== null ? autolinker.link(String(feature.properties['SLPRT']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? autolinker.link(String(feature.properties['SHAPE_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Sungai_10_0() {
+            return {
+                pane: 'pane_Sungai_10',
+                opacity: 1,
+                color: 'rgba(72,123,182,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 3.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Sungai_10');
+        map.getPane('pane_Sungai_10').style.zIndex = 410;
+        map.getPane('pane_Sungai_10').style['mix-blend-mode'] = 'normal';
+        var layer_Sungai_10 = new L.geoJson(json_Sungai_10, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Sungai_10',
+            layerName: 'layer_Sungai_10',
+            pane: 'pane_Sungai_10',
+            onEachFeature: pop_Sungai_10,
+            style: style_Sungai_10_0,
+        });
+        bounds_group.addLayer(layer_Sungai_10);
+        map.addLayer(layer_Sungai_10);
+        function pop_UMKM_Kopi_Bubuk_Suromanggi_11(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Foto</th>\
+                        <td>' + (feature.properties['Foto'] !== null ? '<img src="images/' + String(feature.properties['Foto']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Link</th>\
+                        <td>' + (feature.properties['Link'] !== null ? '<img src="images/' + String(feature.properties['Link']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_UMKM_Kopi_Bubuk_Suromanggi_11_0() {
+            return {
+                pane: 'pane_UMKM_Kopi_Bubuk_Suromanggi_11',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(133,182,111,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_UMKM_Kopi_Bubuk_Suromanggi_11');
+        map.getPane('pane_UMKM_Kopi_Bubuk_Suromanggi_11').style.zIndex = 411;
+        map.getPane('pane_UMKM_Kopi_Bubuk_Suromanggi_11').style['mix-blend-mode'] = 'normal';
+        var layer_UMKM_Kopi_Bubuk_Suromanggi_11 = new L.geoJson(json_UMKM_Kopi_Bubuk_Suromanggi_11, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_UMKM_Kopi_Bubuk_Suromanggi_11',
+            layerName: 'layer_UMKM_Kopi_Bubuk_Suromanggi_11',
+            pane: 'pane_UMKM_Kopi_Bubuk_Suromanggi_11',
+            onEachFeature: pop_UMKM_Kopi_Bubuk_Suromanggi_11,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_UMKM_Kopi_Bubuk_Suromanggi_11_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_UMKM_Kopi_Bubuk_Suromanggi_11);
+        function pop_Taman_Wisata_Suromanggi_12(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Foto</th>\
+                        <td>' + (feature.properties['Foto'] !== null ? '<img src="images/' + String(feature.properties['Foto']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Link</th>\
+                        <td>' + (feature.properties['Link'] !== null ? '<img src="images/' + String(feature.properties['Link']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Taman_Wisata_Suromanggi_12_0() {
+            return {
+                pane: 'pane_Taman_Wisata_Suromanggi_12',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(232,113,141,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Taman_Wisata_Suromanggi_12');
+        map.getPane('pane_Taman_Wisata_Suromanggi_12').style.zIndex = 412;
+        map.getPane('pane_Taman_Wisata_Suromanggi_12').style['mix-blend-mode'] = 'normal';
+        var layer_Taman_Wisata_Suromanggi_12 = new L.geoJson(json_Taman_Wisata_Suromanggi_12, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Taman_Wisata_Suromanggi_12',
+            layerName: 'layer_Taman_Wisata_Suromanggi_12',
+            pane: 'pane_Taman_Wisata_Suromanggi_12',
+            onEachFeature: pop_Taman_Wisata_Suromanggi_12,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Taman_Wisata_Suromanggi_12_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Taman_Wisata_Suromanggi_12);
+        function pop_Agrowisata_Kebun_Jeruk_13(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Foto'] !== null ? '<img src="images/' + String(feature.properties['Foto']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Link'] !== null ? '<img src="images/' + String(feature.properties['Link']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Agrowisata_Kebun_Jeruk_13_0() {
+            return {
+                pane: 'pane_Agrowisata_Kebun_Jeruk_13',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(231,113,72,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Agrowisata_Kebun_Jeruk_13');
+        map.getPane('pane_Agrowisata_Kebun_Jeruk_13').style.zIndex = 413;
+        map.getPane('pane_Agrowisata_Kebun_Jeruk_13').style['mix-blend-mode'] = 'normal';
+        var layer_Agrowisata_Kebun_Jeruk_13 = new L.geoJson(json_Agrowisata_Kebun_Jeruk_13, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Agrowisata_Kebun_Jeruk_13',
+            layerName: 'layer_Agrowisata_Kebun_Jeruk_13',
+            pane: 'pane_Agrowisata_Kebun_Jeruk_13',
+            onEachFeature: pop_Agrowisata_Kebun_Jeruk_13,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Agrowisata_Kebun_Jeruk_13_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Agrowisata_Kebun_Jeruk_13);
+        function pop_UMKM_Klanting_ZS_14(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Foto</th>\
+                        <td>' + (feature.properties['Foto'] !== null ? '<img src="images/' + String(feature.properties['Foto']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Link</th>\
+                        <td>' + (feature.properties['Link'] !== null ? '<img src="images/' + String(feature.properties['Link']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_UMKM_Klanting_ZS_14_0() {
+            return {
+                pane: 'pane_UMKM_Klanting_ZS_14',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(114,155,111,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_UMKM_Klanting_ZS_14');
+        map.getPane('pane_UMKM_Klanting_ZS_14').style.zIndex = 414;
+        map.getPane('pane_UMKM_Klanting_ZS_14').style['mix-blend-mode'] = 'normal';
+        var layer_UMKM_Klanting_ZS_14 = new L.geoJson(json_UMKM_Klanting_ZS_14, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_UMKM_Klanting_ZS_14',
+            layerName: 'layer_UMKM_Klanting_ZS_14',
+            pane: 'pane_UMKM_Klanting_ZS_14',
+            onEachFeature: pop_UMKM_Klanting_ZS_14,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_UMKM_Klanting_ZS_14_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_UMKM_Klanting_ZS_14);
+        var overlaysTree = [
+            {label: '<img src="legend/UMKM_Klanting_ZS_14.png" /> UMKM_Klanting_ZS', layer: layer_UMKM_Klanting_ZS_14},
+            {label: '<img src="legend/Agrowisata_Kebun_Jeruk_13.png" /> Agrowisata_Kebun_Jeruk', layer: layer_Agrowisata_Kebun_Jeruk_13},
+            {label: '<img src="legend/Taman_Wisata_Suromanggi_12.png" /> Taman_Wisata_Suromanggi', layer: layer_Taman_Wisata_Suromanggi_12},
+            {label: '<img src="legend/UMKM_Kopi_Bubuk_Suromanggi_11.png" /> UMKM_Kopi_Bubuk_Suromanggi', layer: layer_UMKM_Kopi_Bubuk_Suromanggi_11},
+            {label: '<img src="legend/Sungai_10.png" /> Sungai', layer: layer_Sungai_10},
+            {label: '<img src="legend/Jalan_9.png" /> Jalan', layer: layer_Jalan_9},
+            {label: '<img src="legend/BatasDesaPurwodadi_8.png" /> Batas Desa Purwodadi', layer: layer_BatasDesaPurwodadi_8},
+            {label: '<img src="legend/KawasanTerbangunDesaPurwodadi_7.png" /> Kawasan Terbangun Desa Purwodadi', layer: layer_KawasanTerbangunDesaPurwodadi_7},
+            {label: '<img src="legend/PersilDesaPurwodadi_6.png" /> Persil Desa Purwodadi', layer: layer_PersilDesaPurwodadi_6},
+            {label: '<img src="legend/AreaLP2BDesaPurwodadi_5.png" /> Area LP2B Desa Purwodadi', layer: layer_AreaLP2BDesaPurwodadi_5},
+            {label: 'RTRW Rejang Lebong<br /><table><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_DanauSituKawah0.png" /></td><td>Danau/Situ/Kawah</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_HutanLindung1.png" /></td><td>Hutan Lindung</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_HutanLindungberdasarkanLereng402.png" /></td><td>Hutan Lindung (berdasarkan Lereng >40%)</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_Industri3.png" /></td><td>Industri</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_Perkebunan4.png" /></td><td>Perkebunan</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_Permukiman5.png" /></td><td>Permukiman</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_PertanianLahanBasah6.png" /></td><td>Pertanian Lahan Basah</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_PertanianLahanKering7.png" /></td><td>Pertanian Lahan Kering</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_TamanNasionalKerinciSebelatTNKS8.png" /></td><td>Taman Nasional Kerinci Sebelat (TNKS)</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_TamanWisataAlam9.png" /></td><td>Taman Wisata Alam</td></tr><tr><td style="text-align: center;"><img src="legend/RTRWRejangLebong_4_10.png" /></td><td></td></tr></table>', layer: layer_RTRWRejangLebong_4},
+            {label: '<img src="legend/AdministrasiDesaPurwodadi_3.png" /> Administrasi Desa Purwodadi', layer: layer_AdministrasiDesaPurwodadi_3},
+            {label: '<img src="legend/SDGsDesaPurwodadi_2.png" /> SDGs Desa Purwodadi', layer: layer_SDGsDesaPurwodadi_2},
+            {label: 'Administrasi_Desa_Kabupaten_Rejang_Lebong<br /><table><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Adirejo0.png" /></td><td>Adirejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirApo1.png" /></td><td>Air Apo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirBang2.png" /></td><td>Air Bang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirBening3.png" /></td><td>Air Bening</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirDingin4.png" /></td><td>Air Dingin</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirDuku5.png" /></td><td>Air Duku</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirKati6.png" /></td><td>Air Kati</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirLanang7.png" /></td><td>Air Lanang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirMelesAtas8.png" /></td><td>Air Meles Atas</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirMelesBawah9.png" /></td><td>Air Meles Bawah</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirMerah10.png" /></td><td>Air Merah</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirMundu11.png" /></td><td>Air Mundu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirNau12.png" /></td><td>Air Nau</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirPikat13.png" /></td><td>Air Pikat</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirPutihBaru14.png" /></td><td>Air Putih Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirPutihKaliBandung15.png" /></td><td>Air Putih Kali Bandung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirPutihLama16.png" /></td><td>Air Putih Lama</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirRambai17.png" /></td><td>Air Rambai</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_AirRusa18.png" /></td><td>Air Rusa</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Apur19.png" /></td><td>Apur</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BabakanBaru20.png" /></td><td>Babakan Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BalaiBuntar21.png" /></td><td>Balai Buntar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BandungMarga22.png" /></td><td>Bandung Marga</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BangunJaya23.png" /></td><td>Bangun Jaya</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BanyuMas24.png" /></td><td>Banyu Mas</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BaruManis25.png" /></td><td>Baru Manis</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BatuDewa26.png" /></td><td>Batu Dewa</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BatuGaling27.png" /></td><td>Batu Galing</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BatuPanco28.png" /></td><td>Batu Panco</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BedengSS29.png" /></td><td>Bedeng SS.</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BelitarMuka30.png" /></td><td>Belitar Muka</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BelitarSeberang31.png" /></td><td>Belitar Seberang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BelumaiI32.png" /></td><td>Belumai I</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BelumaiII33.png" /></td><td>Belumai II</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Bengko34.png" /></td><td>Bengko</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BeringinTiga35.png" /></td><td>Beringin Tiga</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_BukitBatu36.png" /></td><td>Bukit Batu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_CahayaNegeri37.png" /></td><td>Cahaya Negeri</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_CawangBaru38.png" /></td><td>Cawang Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_CawangLama39.png" /></td><td>Cawang Lama</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DataranTapus40.png" /></td><td>Dataran Tapus</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Derati41.png" /></td><td>Derati</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DukuIlir42.png" /></td><td>Duku Ilir</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DukuUlu43.png" /></td><td>Duku Ulu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DurianMas44.png" /></td><td>Durian Mas</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DusunBaru45.png" /></td><td>Dusun Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DusunCurup46.png" /></td><td>Dusun Curup</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DusunSawah47.png" /></td><td>Dusun Sawah</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_DwiTunggal48.png" /></td><td>Dwi Tunggal</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_GuruAgung49.png" /></td><td>Guru Agung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_IVSukoMenanti50.png" /></td><td>IV Suko Menanti</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Jabi51.png" /></td><td>Jabi</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_JalanBaru52.png" /></td><td>Jalan Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KaliPadang53.png" /></td><td>Kali Padang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungBaru54.png" /></td><td>Kampung Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungDelima55.png" /></td><td>Kampung Delima</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungJawa56.png" /></td><td>Kampung Jawa</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungJeruk57.png" /></td><td>Kampung Jeruk</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungMelayu58.png" /></td><td>Kampung Melayu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KampungSajad59.png" /></td><td>Kampung Sajad</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KarangAnyar60.png" /></td><td>Karang Anyar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KarangBaru61.png" /></td><td>Karang Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KarangJaya62.png" /></td><td>Karang Jaya</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KarangPinang63.png" /></td><td>Karang Pinang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KasieKasubun64.png" /></td><td>Kasie Kasubun</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KayuManis65.png" /></td><td>Kayu Manis</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KepalaCurup66.png" /></td><td>Kepala Curup</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KepalaSiring67.png" /></td><td>Kepala Siring</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KesambeBaru68.png" /></td><td>Kesambe Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KesambeLama69.png" /></td><td>Kesambe Lama</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KotaPadang70.png" /></td><td>Kota Padang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KotaPadangBaru71.png" /></td><td>Kota Padang Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_KotaPagu72.png" /></td><td>Kota Pagu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LawangAgung73.png" /></td><td>Lawang Agung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LBBelimbingII74.png" /></td><td>LB Belimbing II</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LBBelimbingI75.png" /></td><td>LB. Belimbing I</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LBBinginBaru76.png" /></td><td>LB. Bingin Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LubukAlai77.png" /></td><td>Lubuk Alai</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LubukKembang78.png" /></td><td>Lubuk Kembang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LubukMumpo79.png" /></td><td>Lubuk Mumpo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LubukUbar80.png" /></td><td>Lubuk Ubar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_LubukTunjung81.png" /></td><td>LubukTunjung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Merantau82.png" /></td><td>Merantau</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Mojorejo83.png" /></td><td>Mojorejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_MuaraTelita84.png" /></td><td>Muara Telita</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PagarGunung85.png" /></td><td>Pagar Gunung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Pahlawan86.png" /></td><td>Pahlawan</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PalSeratus87.png" /></td><td>Pal Seratus</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PalVII88.png" /></td><td>Pal VII</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PalVIII89.png" /></td><td>Pal VIII</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PasarBaru90.png" /></td><td>Pasar Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PasarPUTanding91.png" /></td><td>Pasar PU Tanding</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PasarTengah92.png" /></td><td>Pasar Tengah</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PelabuhanBaru93.png" /></td><td>Pelabuhan Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Pelalo94.png" /></td><td>Pelalo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Pengambang95.png" /></td><td>Pengambang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Perbo96.png" /></td><td>Perbo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Periang97.png" /></td><td>Periang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_PunggukLalang98.png" /></td><td>Pungguk Lalang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Purwodadi99.png" /></td><td>Purwodadi</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_RimboRecap100.png" /></td><td>Rimbo Recap</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Sambirejo101.png" /></td><td>Sambirejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SariPulau102.png" /></td><td>Sari Pulau</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Seguring103.png" /></td><td>Seguring</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SelamatSudiarjo104.png" /></td><td>Selamat Sudiarjo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SentralBaru105.png" /></td><td>Sentral Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Siderejo106.png" /></td><td>Siderejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SimpangBeliti107.png" /></td><td>Simpang Beliti</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SimpangNangka108.png" /></td><td>Simpang Nangka</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SinarGunung109.png" /></td><td>Sinar Gunung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SindangJati110.png" /></td><td>Sindang Jati</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SindangJaya111.png" /></td><td>Sindang Jaya</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SubanAyam112.png" /></td><td>Suban Ayam</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SukaDatang113.png" /></td><td>Suka Datang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SukaKarya114.png" /></td><td>Suka Karya</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SukaMarga115.png" /></td><td>Suka Marga</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SukaMerindu116.png" /></td><td>Suka Merindu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SukaRami117.png" /></td><td>Suka Rami</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Sukaraja118.png" /></td><td>Sukaraja</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SumberBening119.png" /></td><td>Sumber Bening</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SumberUrip120.png" /></td><td>Sumber Urip</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_SumberejoTransad121.png" /></td><td>Sumberejo Transad</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TabaAnyar122.png" /></td><td>Taba Anyar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TabaPadang123.png" /></td><td>Taba Padang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TabaTinggi124.png" /></td><td>Taba Tinggi</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Tabarenah125.png" /></td><td>Tabarenah</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Taktoi126.png" /></td><td>Taktoi</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangBelitar127.png" /></td><td>Talang Belitar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangBenih128.png" /></td><td>Talang Benih</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangLahat129.png" /></td><td>Talang Lahat</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangRimboBaru130.png" /></td><td>Talang Rimbo Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangRimboLama131.png" /></td><td>Talang Rimbo Lama</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TalangUlu132.png" /></td><td>Talang Ulu</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungAgung133.png" /></td><td>Tanjung Agung</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungAur134.png" /></td><td>Tanjung Aur</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungBeringin135.png" /></td><td>Tanjung Beringin</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungDalam136.png" /></td><td>Tanjung Dalam</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungGelang137.png" /></td><td>Tanjung Gelang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungHerang138.png" /></td><td>Tanjung Herang</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungSanaiI139.png" /></td><td>Tanjung Sanai I</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TanjungSanaiII140.png" /></td><td>Tanjung Sanai II</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TasikMalaya141.png" /></td><td>Tasik Malaya</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TebatPulau142.png" /></td><td>Tebat Pulau</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TebatTenongDalam143.png" /></td><td>Tebat Tenong Dalam</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TebatTenongLuar144.png" /></td><td>Tebat Tenong Luar</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_Teladan145.png" /></td><td>Teladan</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TempelRejo146.png" /></td><td>Tempel Rejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TimbulRejo147.png" /></td><td>Timbul Rejo</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TunasHarapan148.png" /></td><td>Tunas Harapan</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_TuranBaru149.png" /></td><td>Turan Baru</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_UjanPanas150.png" /></td><td>Ujan Panas</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_UlakTanding151.png" /></td><td>Ulak Tanding</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_WarungPojok152.png" /></td><td>Warung Pojok</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_WatasMarga153.png" /></td><td>Watas Marga</td></tr><tr><td style="text-align: center;"><img src="legend/Administrasi_Desa_Kabupaten_Rejang_Lebong_1_154.png" /></td><td></td></tr></table>', layer: layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1},
+            {label: "Google Satellite", layer: layer_GoogleSatellite_0},]
+        var lay = L.control.layers.tree(null, overlaysTree,{
+            //namedToggle: true,
+            //selectorBack: false,
+            //closedSymbol: '&#8862; &#x1f5c0;',
+            //openedSymbol: '&#8863; &#x1f5c1;',
+            //collapseAll: 'Collapse all',
+            //expandAll: 'Expand all',
+            collapsed: true,
+        });
+        lay.addTo(map);
+        setBounds();
+        var i = 0;
+        layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Arial\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Administrasi_Desa_Kabupaten_Rejang_Lebong_1'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1]);
+        map.on("zoomend", function(){
+            resetLabels([layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_Administrasi_Desa_Kabupaten_Rejang_Lebong_1]);
+        });
+        </script>
+    </body>
+</html>
